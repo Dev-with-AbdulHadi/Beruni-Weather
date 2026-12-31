@@ -5,8 +5,12 @@ def get_city(params : dict):
     response.raise_for_status()
     return response.json()
 
-def get_weather(city:dict):
-    city = get_city({"name":"Multan","count":1})
-    print(city["results"][0]["name"])
-    print(city["results"][0]["latitude"])
-    print(city["results"][0]["longitude"])
+def get_weather(latitude:float,longitude:float):
+    params = {
+    "latitude": latitude,
+    "longitude": longitude,
+    "current": "temperature_2m,relative_humidity_2m,wind_speed_10m"
+    }   
+    response = get("https://api.open-meteo.com/v1/forecast", params=params)
+    response.raise_for_status()
+    return response.json()
