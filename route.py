@@ -11,10 +11,10 @@ class CityOut(CityIn):
     latitude : float
     longitude : float
 
-@router.get("/{city}")
-def city_input(city : str ):
+@router.get("/{city}", response_model=CityOut)
+def city_input(city : str):
     city_coinfo = get_city(params={"name":city,"count":1})
-    return {"Name":city_coinfo["results"][0]["name"],
+    return {"name":city_coinfo["results"][0]["name"],
             "latitude":city_coinfo["results"][0]["latitude"],
             "longitude":city_coinfo["results"][0]["longitude"]}
 
