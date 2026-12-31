@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
-from services import get_city
+from services import get_city, get_weather
 
 router = APIRouter(prefix="/weather", tags=["weather"])
 
@@ -8,13 +8,18 @@ class CityOut(BaseModel):
     name: str
     latitude: float
     longitude: float
+    weather : dict
 
 @router.get("/{city}", response_model=CityOut)
 def city_input(city: str):
     city_coinfo = get_city(params={"name": city, "count": 1})
-
+    weather_info = get_weather(
+    latitude=city_coinfo["results"][0]["latitude"],
+    longitude=city_coinfo["results"][0]["longitude"]
+)
     return {
-        "name": city_coinfo["results"][0]["name"],
-        "latitude": city_coinfo["results"][0]["latitude"],
-        "longitude": city_coinfo["results"][0]["longitude"]
-    }
+    "city": city_coinfo["results"][0]["name"],
+    "latitude": city_coinfo["results"][0]["latitude"],
+    "longitude": city_coinfo["results"][0]["longitude"],
+    "weather": weather_info["current"]
+}
