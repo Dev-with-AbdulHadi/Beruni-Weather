@@ -18,7 +18,7 @@ def city_input(city: str):
     longitude=city_coinfo["results"][0]["longitude"]
 )
     return {
-    "city": city_coinfo["results"][0]["name"],
+    "name": city_coinfo["results"][0]["name"],
     "latitude": city_coinfo["results"][0]["latitude"],
     "longitude": city_coinfo["results"][0]["longitude"],
     "weather": weather_info["current"]
