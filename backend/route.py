@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
-from backend.services import get_city, get_weather
+from .services import get_city, get_weather
 
 router = APIRouter(prefix="/weather", tags=["weather"])
 

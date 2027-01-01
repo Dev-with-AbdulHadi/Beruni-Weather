@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from backend.route import router
+from .route import router
 
 app = FastAPI()
 app.include_router(router)
