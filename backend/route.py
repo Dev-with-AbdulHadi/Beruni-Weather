@@ -1,6 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
-from services import get_city, get_weather
+from backend.services import get_city, get_weather
 
 router = APIRouter(prefix="/weather", tags=["weather"])
 
@@ -17,6 +17,8 @@ def city_input(city: str):
     latitude=city_coinfo["results"][0]["latitude"],
     longitude=city_coinfo["results"][0]["longitude"]
 )
+    if not city_coinfo.get("results"):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="City not found")
     return {
     "name": city_coinfo["results"][0]["name"],
     "latitude": city_coinfo["results"][0]["latitude"],

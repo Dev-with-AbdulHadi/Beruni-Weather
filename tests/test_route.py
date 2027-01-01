@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
-import route
-from main import app
+import backend.route as route
+from backend.main import app
 
 client = TestClient(app)
 
