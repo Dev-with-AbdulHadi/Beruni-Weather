@@ -10,18 +10,25 @@ class CityOut(BaseModel):
     longitude: float
     weather : dict
 
+
 @router.get("/{city}", response_model=CityOut)
 def city_input(city: str):
     city_coinfo = get_city(params={"name": city, "count": 1})
-    weather_info = get_weather(
-    latitude=city_coinfo["results"][0]["latitude"],
-    longitude=city_coinfo["results"][0]["longitude"]
-)
+
     if not city_coinfo.get("results"):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="City not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="City not found"
+        )
+
+    weather_info = get_weather(
+        latitude=city_coinfo["results"][0]["latitude"],
+        longitude=city_coinfo["results"][0]["longitude"]
+    )
+
     return {
-    "name": city_coinfo["results"][0]["name"],
-    "latitude": city_coinfo["results"][0]["latitude"],
-    "longitude": city_coinfo["results"][0]["longitude"],
-    "weather": weather_info["current"]
-}
+        "name": city_coinfo["results"][0]["name"],
+        "latitude": city_coinfo["results"][0]["latitude"],
+        "longitude": city_coinfo["results"][0]["longitude"],
+        "weather": weather_info["current"]
+    }
