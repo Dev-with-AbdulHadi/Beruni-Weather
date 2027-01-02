@@ -36,7 +36,7 @@ def city_input(city: str):
         }
     
     except httpx.HTTPStatusError:
-        raise HTTPException(status_code=502,detail="External API reurned unsuccessful response.")
+        raise HTTPException(status_code=502,detail="External API returned unsuccessful response.")
     
     except httpx.RequestError:
         raise HTTPException(status_code=502,detail="Couldn't connect to external API.")
