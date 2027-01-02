@@ -6,6 +6,8 @@ form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const cityname = cityinput.value;
-
     const response = await fetch(`${API_URL}/weather/${encodeURIComponent(cityname)}`);
+
+    const data = await response.json();
+    console.log(da)
 })
