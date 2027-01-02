@@ -13,6 +13,16 @@ form.addEventListener("submit", async function (event) {
     const cityname = cityinput.value;
     const response = await fetch(`${API_URL}/weather/${encodeURIComponent(cityname)}`);
 
-    const data = await response.json();
-    console.log(data)
-})
+    if (response.ok){
+        const data = await response.json();
+
+        temperature.textContent = `${data.weather.temperature_2m}°C`;
+        humidity.textContent    = `${data.weather.relative_humidity_2m}%`;
+        windspeed.textContent   = `${data.weather.wind_speed_10m} km/h`;
+        cityinput.value = ""
+        return
+    }
+    else {
+        console.log("Failed to retrieve weather data.")
+    };  
+});
