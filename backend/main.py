@@ -15,3 +15,12 @@ def home():
     if not target.exists():
         raise HTTPException(status_code=404,detail="File not found.")
     return FileResponse(target)
+
+@app.get("/script.js")
+def serve_script():
+    target = (FRONTEND_DIR / "script.js").resolve()
+
+    if not target.exists():
+        raise HTTPException(status_code=404,detail="script.js not found.")
+
+    return FileResponse(target, media_type="application/javascript")
