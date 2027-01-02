@@ -1,9 +1,9 @@
 
 const form        = document.querySelector("#weather-form");
 const cityinput   = document.querySelector("#city");
-const temperature = document.querySelector("#temperature") ?? "Unavailable";
-const humidity    = document.querySelector("#humidity") ?? "Unavailable";
-const windspeed   = document.querySelector("#windspeed") ?? "Unavailable";
+const temperature = document.querySelector("#city-temperature") ?? "Unavailable";
+const humidity    = document.querySelector("#city-humidity") ?? "Unavailable";
+const windspeed   = document.querySelector("#city-windspeed") ?? "Unavailable";
 
 const API_URL = "http://127.0.0.1:8000";
 
