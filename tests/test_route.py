@@ -27,6 +27,12 @@ def test_city_weather(monkeypatch):
     monkeypatch.setattr(route, "get_city", fake_get_city)
     monkeypatch.setattr(route, "get_weather", fake_get_weather)
 
+    response = client.get("/weather/Multan")
+
+    assert response.status_code == 200
+    assert response.json()["name"] == "Multan"
+    assert "temperature_2m" in response.json()["weather"]
+
 def test_city_not_found(monkeypatch):
     monkeypatch.setattr(route,"get_city", lambda params: {"results":[]})
     response = client.get("/weather/unknowncity")
